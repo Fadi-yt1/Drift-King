@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Drift King - Android manifest template.
+
+  Place a copy at: Assets/Plugins/Android/AndroidManifest.xml
+  Unity will merge it with the generated manifest. Replace the AdMob
+  APPLICATION_ID with your real id (Assets > Google Mobile Ads > Settings can
+  also manage this for you).
+
+  Notes:
+   - INTERNET / ACCESS_NETWORK_STATE: required by AdMob.
+   - com.google.android.gms.permission.AD_ID: required for the advertising id
+     on Android 13+ (declare it in the Play "Data safety" form).
+   - VIBRATE: used by the in-game vibration setting (SettingsManager.Vibrate).
+   - Game is landscape-preferred but allows sensor rotation; remove
+     screenOrientation to lock orientation if desired.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools"
+          package="com.yourstudio.driftking">
+
+    <!-- ===== Permissions ===== -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- OpenGL ES 3 / decent GPU expected -->
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <!-- This is a game; touchscreen required, telephony not -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="true" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/app_icon"
+        android:label="@string/app_name"
+        android:theme="@style/UnityThemeSelector"
+        tools:targetApi="34">
+
+        <activity
+            android:name="com.unity3d.player.UnityPlayerActivity"
+            android:label="@string/app_name"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+            android:hardwareAccelerated="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+        </activity>
+
+        <!-- ===== AdMob App ID (REPLACE with your real id) ===== -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
+
+        <!-- Optimize ad loading -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
+    </application>
+</manifest>
